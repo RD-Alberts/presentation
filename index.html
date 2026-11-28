@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Growth v3.0 – Semester 3 evaluation</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌱%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1533;--bg2:#141f4a;--card:rgba(255,255,255,.07);--ink:#eef2fb;--mute:#a7b2d3;--line:rgba(255,255,255,.16);--green:#2fe0b0;--blue:#8da2ff;color-scheme:dark;box-sizing:border-box}
+*,*::before,*::after{box-sizing:inherit}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(1200px 700px at 85% -10%,#24357c 0%,var(--bg) 60%);color:var(--ink);font:17px/1.5 "DM Sans",system-ui,sans-serif;overflow:hidden}
+h1,h2,h3{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;margin:0;line-height:.95;letter-spacing:.02em}
+h2{font-size:clamp(40px,6vw,76px)}h3{font-size:25px;margin-bottom:6px}
+.chrome{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;background:rgba(13,21,51,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font-size:14px}
+.dots i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;background:#ff6b6b}.dots i:nth-child(2){background:#ffd166}.dots i:nth-child(3){background:var(--green)}
+.url{flex:1;max-width:460px;background:rgba(255,255,255,.08);border-radius:8px;padding:5px 12px;font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chrome .sp{flex:1}
+.chip{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--green);color:#052b21;border-color:var(--green)}
+#timer{font-family:"JetBrains Mono",monospace;color:var(--mute)}
+.prog{position:fixed;top:0;left:0;height:3px;background:var(--green);z-index:6;transition:width .35s}
+.stage{height:100%;padding-top:calc(56px + env(safe-area-inset-top,0px))}
+.slide{display:none;height:100%;overflow-y:auto;padding:30px clamp(18px,6vw,90px) 110px}
+.slide.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.lead{color:var(--mute);max-width:62ch;margin:8px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.ed{outline:none;min-height:1.5em;border-radius:6px;padding:2px 5px;margin:0 -5px;white-space:pre-wrap}
+.ed:empty::before{content:attr(data-ph);color:var(--mute);opacity:.65}
+body.edit .ed{background:rgba(47,224,176,.1);box-shadow:0 0 0 1px var(--green) inset;cursor:text}
+.lbl{font-weight:700;font-size:14px;color:var(--blue);margin:14px 0 3px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.tabs button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;cursor:pointer}
+.tabs button.on{background:var(--blue);border-color:var(--blue);color:#0d1533;font-weight:700}
+button:focus-visible,input:focus-visible,textarea:focus-visible,.ed:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.term{font-family:"JetBrains Mono",monospace;font-size:clamp(13px,1.6vw,17px);background:#070c20;border:1px solid var(--line);border-radius:14px;padding:20px 22px;min-height:190px;max-width:640px;line-height:1.8}
+.term b{color:var(--green)}.term .cur{display:inline-block;width:9px;height:1.1em;background:var(--green);vertical-align:-3px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.hero h1{font-size:clamp(70px,13vw,170px);margin:6px 0 10px}
+.hero .who{font-size:clamp(20px,2.4vw,30px)}
+.split{display:grid;gap:22px;grid-template-columns:minmax(260px,400px) 1fr}
+.crit{list-style:none;padding:0;margin:0}.crit li{display:flex;gap:10px;padding:5px 0}
+.crit input{margin-top:5px;accent-color:var(--green);width:18px;height:18px;flex:none}
+.rate{display:grid;grid-template-columns:90px 1fr;gap:6px 10px;align-items:center;font-size:14px;margin-top:8px}
+input[type=range]{accent-color:var(--green);width:100%}
+.focus{background:none;border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:4px 10px;font:inherit;font-size:14px;cursor:pointer;margin-left:8px}
+.focus[aria-pressed=true]{background:var(--green);color:#052b21;border-color:var(--green)}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden}.bar b{display:block;height:100%;background:var(--green);transition:width .4s}
+.tl{position:relative;display:grid;gap:18px;padding-left:26px}
+.tl::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.rel{position:relative}.rel::before{content:"";position:absolute;left:-25px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--blue)}
+.rel.cur::before{background:var(--green);border-color:var(--green);box-shadow:0 0 0 5px rgba(47,224,176,.2)}
+.tag{font-family:"JetBrains Mono",monospace;font-size:13px;background:rgba(141,162,255,.18);color:var(--blue);border-radius:6px;padding:2px 8px;margin-left:8px}
+.rel.cur .tag{background:rgba(47,224,176,.2);color:var(--green)}
+.cols{display:grid;gap:14px;grid-template-columns:repeat(3,1fr)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:640px}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:rgba(255,255,255,.06)}
+textarea{width:100%;min-height:110px;background:#070c20;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font:14px/1.5 "JetBrains Mono",monospace;resize:vertical}
+.btn{background:var(--green);color:#052b21;border:0;border-radius:10px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer;margin-top:8px}
+.dock{position:fixed;bottom:0;left:0;right:0;z-index:5;display:flex;justify-content:center;align-items:center;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(13,21,51,.88);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+.dock button{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:7px 14px;font:inherit;cursor:pointer}
+.dock .pg{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.dock .pg button{padding:7px 10px;font-size:13px}.dock .pg button.on{background:var(--green);color:#052b21;border-color:var(--green);font-weight:700}
+.notes{position:fixed;right:14px;bottom:70px;width:min(360px,calc(100% - 28px));z-index:7;background:#070c20;border:1px solid var(--green);border-radius:14px;padding:14px;display:none}
+.notes.on{display:block}.notes h3{font-size:20px;color:var(--green)}.notes textarea{min-height:130px;font-family:"DM Sans",sans-serif;font-size:15px}
+@media(max-width:820px){.split,.cols{grid-template-columns:1fr}.url,#timer{display:none}.dock .pg button span{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<header class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url" id="url">growth.app / semester-3</span><span class="sp"></span><span id="timer">00:00</span><button class="chip" id="nb">Notes (N)</button><button class="chip" id="eb" aria-pressed="false">Edit (E)</button><button class="chip" id="fs">Fullscreen (F)</button></header>
+<div class="stage" id="stage"></div>
+<aside class="notes" id="notes"><h3>Speaker notes</h3><div class="hint" id="nh" style="color:var(--mute);font-size:14px;margin-bottom:8px"></div><textarea id="nt" aria-label="Speaker notes" placeholder="Your own talking points"></textarea></aside>
+<footer class="dock"><button id="pv" aria-label="Previous slide">←</button><div class="pg" id="pg"></div><button id="nx" aria-label="Next slide">→</button></footer>
+
+<template id="t-home"><div class="hero"><div class="term" id="term" aria-live="polite"></div><h1>Growth v3.0</h1><div class="who"><span class="ed" data-k="name" data-ph="Your name"></span> · <span class="ed" data-k="role" data-ph="Role at client"></span></div><p class="lead">Semester 3 evaluation: what shipped, what colleagues say, and what comes next.</p></div></template>
+<template id="t-reflect"><h2>Looking back</h2><p class="lead">The past six months, in my own words.</p><div class="grid" id="rq"></div></template>
+<template id="t-comp"><h2>Competencies</h2><p class="lead">Six competencies at the Semester 3 level. Tick what I can show, then compare my view with my colleagues’ view.</p><div class="split"><div class="card"><svg id="radar" viewBox="0 0 320 300" role="img" aria-label="Radar chart of six competencies: self versus colleagues" style="width:100%"></svg><div style="color:var(--mute);font-size:14px"><span style="color:var(--green)">■</span> Me &nbsp; <span style="color:var(--blue)">■</span> Colleagues</div></div><div><div class="tabs" id="ctabs"></div><div class="card" id="cpanel"></div></div></div></template>
+<template id="t-goals"><h2>Development goals</h2><p class="lead">What I set out to do, what I did and what colleagues recognize.</p><div class="tabs" id="gtabs"></div><div class="card" id="gpanel"></div></template>
+<template id="t-log"><h2>Changelog</h2><p class="lead">My development, written like release notes.</p><div class="tl" id="log"></div></template>
+<template id="t-pdp"><h2>Personal plan</h2><p class="lead">Who I am and where I want to grow.</p><div class="grid" id="pq"></div></template>
+<template id="t-next"><h2>Roadmap v4.0</h2><p class="lead">My goals for the coming six months.</p><div class="tw card"><table id="rm"></table></div></template>
+<template id="t-ai"><h2>Built with AI</h2><p class="lead">I used Claude to design and build this presentation, and I use it to process feedback. Paste a colleague’s CMCP feedback below and get a ready-made prompt to turn it into strengths, points to improve and a suggested goal per competency.</p><div class="split" style="grid-template-columns:1fr 1fr"><div><div class="lbl">1. Paste feedback</div><textarea id="fbin" placeholder="Paste a colleague’s answers from the CMCP form here"></textarea></div><div><div class="lbl">2. Copy this prompt into Claude</div><textarea id="fbout" readonly></textarea><button class="btn" id="cp">Copy prompt</button> <span id="cpm" style="color:var(--green)"></span></div></div><div class="grid" style="margin-top:20px"><div class="card"><h3>Where AI helped</h3><div class="ed" data-k="ai1" data-ph="e.g. structuring my story, building this site"></div></div><div class="card"><h3>What I checked myself</h3><div class="ed" data-k="ai2" data-ph="e.g. facts, tone, whether it sounds like me"></div></div></div></template>
+
+<script>
+const SL=[["home","Start","home"],["reflect","Looking back","reflect"],["competencies","Competencies","comp"],["goals","Goals","goals"],["changelog","Changelog","log"],["plan","Plan","pdp"],["roadmap","Roadmap","next"],["ai","Built with AI","ai"]];
+const HINT=["Introduce yourself in one sentence, then say what the next minutes cover.","How do you look back? What are you proud of, and what gives or costs energy?","Show two focus competencies: your view, your colleagues’ view, and what you will change.","Per goal: steps taken, what you learned, what colleagues recognize. Use STARR.","Walk through the versions: what was added, fixed and learned each semester.","Who am I, current and ideal situation at the client, and the role I grow into.","Goal, steps and expected result for the next six months.","Be open about how you used AI and what you verified yourself."];
+const COMP={Communication:["Convinces people about new ideas","Communicates clearly on own tasks and development","Gives a clear, content-oriented explanation"],Professionalism:["Comes to meetings prepared","Connects with team, department and organization","Knows own communication style and adapts to others","Keeps agreements on hours, sick leave and leave"],Visibility:["Visible to team and department","Profiles self and builds own expertise","Forms an opinion and voices it in meetings","Shares knowledge (presentations, demos)"],Flexibility:["Open to different options and proposes them too","Grounded opinion on change, starts improvements","Steps out of the comfort zone"],Ownership:["Proactive on own responsibilities, adds to the team","Works independently and explains topics to others","Sets boundaries and prioritizes","Takes control of own development, clear ambition","Asks for advice"],Learnability:["Searches for improvements and asks for feedback","Gives feedback to colleagues","Gives input for process improvements","Shows a learning curve"]};
+const CN=Object.keys(COMP);
+const RQ=["How do I look back on the past 6 months?","What have I reached?","Am I satisfied with where I stand?","What am I proud of?","What gives me energy, and what costs energy?"];
+const PQ=["Who am I?","Current and ideal work situation at the client","What role do I want to grow into?"];
+const GQ=[["Goal","Goal"],["self","Self reflection (STARR): steps, what I learned, practical effect"],["c1","Colleague 1 recognizes…"],["c2","Colleague 2 recognizes…"],["con","Conclusion: keep, change, and why"]];
+let S={};try{S=JSON.parse(localStorage.getItem("growth-v3")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("growth-v3",JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s);
+const E=()=>document.body.classList.contains("edit");
+const ed=(k,ph)=>`<div class="ed" data-k="${k}" data-ph="${ph}"></div>`;
+const fill=r=>r.querySelectorAll(".ed").forEach(e=>{e.textContent=S[e.dataset.k]||"";e.contentEditable=E()});
+let cur=0,ci=0,gi=0,tm;
+$("#stage").innerHTML=SL.map(s=>`<section class="slide" id="s-${s[0]}">${$("#t-"+s[2]).innerHTML}</section>`).join("");
+$("#pg").innerHTML=SL.map((s,i)=>`<button data-i="${i}" aria-label="${s[1]}">${i+1}<span> ${s[1]}</span></button>`).join("");
+$("#rq").innerHTML=RQ.map((q,i)=>`<div class="card"><h3>${q}</h3>${ed("rq"+i,"Your answer")}</div>`).join("");
+$("#pq").innerHTML=PQ.map((q,i)=>`<div class="card"><h3>${q}</h3>${ed("pq"+i,"Your answer")}</div>`).join("");
+$("#rm").innerHTML="<tr><th>Competency or field</th><th>Development goal</th><th>Steps</th><th>Result</th></tr>"+[1,2,3].map(i=>"<tr>"+[0,1,2,3].map(j=>`<td>${ed("rm"+i+j,"Goal "+i)}</td>`).join("")+"</tr>").join("");
+$("#log").innerHTML=[[1,"Semester 1"],[2,"Semester 2"],[3,"Semester 3 · this release"]].map(([v,n])=>`<div class="rel ${v==3?"cur":""}"><h3>v${v}.0<span class="tag">${n}</span></h3><div class="cols">${[["Added","New skills, responsibilities"],["Fixed","What I improved"],["Learned","Key lesson"]].map(([a,p])=>`<div class="card"><div class="lbl">${a}</div>${ed("log"+v+a,p)}</div>`).join("")}</div></div>`).join("");
+$("#ctabs").innerHTML=CN.map((c,i)=>`<button data-c="${i}">${c}</button>`).join("");
+$("#gtabs").innerHTML=[0,1,2].map(i=>`<button data-g="${i}">Goal ${i+1}</button>`).join("");
+function drawC(){const c=CN[ci],f=!!S["f"+c];
+document.querySelectorAll("#ctabs button").forEach((b,i)=>b.classList.toggle("on",i==ci));
+$("#cpanel").innerHTML=`<h3>${c}<button class="focus" aria-pressed="${f}" id="fb">${f?"Focus competency":"Mark as focus"}</button></h3><ul class="crit">${COMP[c].map((t,i)=>`<li><input type="checkbox" id="k${i}" data-ck="ck${c}${i}" ${S["ck"+c+i]?"checked":""}><label for="k${i}">${t}</label></li>`).join("")}</ul><div class="rate"><label for="rme">Me (1–5)</label><input type="range" id="rme" min="1" max="5" step=".5" data-rk="me${c}" value="${S["me"+c]||3}"><label for="rco">Colleagues</label><input type="range" id="rco" min="1" max="5" step=".5" data-rk="co${c}" value="${S["co"+c]||3}"></div><div class="lbl">Self reflection</div>${ed("cs"+c,"How do I apply this?")}<div class="lbl">Feedback from colleagues</div>${ed("cf"+c,"What goes well? How can I develop?")}<div class="lbl">Conclusion and next-semester goals</div>${ed("cc"+c,"Keep, change, and why")}`;
+fill($("#cpanel"));radar()}
+function radar(){const cx=160,cy=150,R=100,pt=(i,v)=>{const a=-Math.PI/2+i*Math.PI/3;return[cx+R*v/5*Math.cos(a),cy+R*v/5*Math.sin(a)]};let h="";
+for(let r=1;r<=5;r++)h+=`<polygon points="${CN.map((_,i)=>pt(i,r)).join(" ")}" fill="none" stroke="rgba(255,255,255,.14)"/>`;
+CN.forEach((c,i)=>{const[x,y]=pt(i,5),[lx,ly]=pt(i,6.3);h+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="rgba(255,255,255,.14)"/><text x="${lx}" y="${ly+4}" text-anchor="${lx<cx-5?"end":lx>cx+5?"start":"middle"}" font-size="11" fill="#eef2fb" font-weight="${i==ci?700:400}">${c}</text>`});
+const p=(k,col)=>`<polygon points="${CN.map((c,i)=>pt(i,S[k+c]||3)).join(" ")}" fill="${col}" fill-opacity=".2" stroke="${col}" stroke-width="2"/>`;
+$("#radar").innerHTML=h+p("co","#8da2ff")+p("me","#2fe0b0")}
+function drawG(){document.querySelectorAll("#gtabs button").forEach((b,i)=>b.classList.toggle("on",i==gi));const p=+S["gp"+gi]||0;
+$("#gpanel").innerHTML=`<h3>Goal ${gi+1}</h3>`+GQ.map(([k,q])=>`<div class="lbl">${q}</div>${ed("g"+gi+k,"Your answer")}`).join("")+`<div class="lbl">Progress: <span id="gv">${p}%</span></div><div class="bar"><b id="gb" style="width:${p}%"></b></div><input type="range" min="0" max="100" step="5" value="${p}" data-gp="gp${gi}" aria-label="Progress" style="margin-top:8px">`;fill($("#gpanel"))}
+function prompt(){const f=$("#fbin").value.trim()||"[paste feedback here]";$("#fbout").value=`I am a junior consultant preparing my Semester 3 evaluation. Below is feedback from a colleague, from Calco’s CMCP form. The six competencies are: ${CN.join(", ")}.\n\nFor each competency give: (1) a two-sentence summary, (2) one strength, (3) one development point. Then suggest three concrete development goals for next semester. Use only what the feedback says; do not invent anything. Keep it concise.\n\nFeedback:\n${f}`}
+function term(){const t=$("#term"),L=[`$ growth --semester 3 --who "${S.name||"me"}"`,"<b>✓</b> 6 competencies assessed","<b>✓</b> 3 development goals tracked","<b>✓</b> colleague feedback merged","<b>✓</b> built with Claude"];
+if(matchMedia("(prefers-reduced-motion:reduce)").matches){t.innerHTML=L.join("<br>");return}
+let i=0,c=0,out=[];(function tick(){if(cur||i>=L.length){t.innerHTML=L.join("<br>");return}
+if(i==0&&c<L[0].length){c++;t.innerHTML=L[0].slice(0,c)+'<span class="cur"></span>';return void setTimeout(tick,35)}
+out=L.slice(0,i+1);t.innerHTML=out.join("<br>")+'<span class="cur"></span>';i++;c=99;setTimeout(tick,i==1?500:380)})()}
+function go(n,hash){cur=Math.max(0,Math.min(SL.length-1,n));
+document.querySelectorAll(".slide").forEach((s,i)=>s.classList.toggle("on",i==cur));
+document.querySelectorAll("#pg button").forEach((b,i)=>b.classList.toggle("on",i==cur));
+$("#pv").disabled=!cur;$("#nx").disabled=cur==SL.length-1;$("#prog").style.width=(cur+1)/SL.length*100+"%";
+$("#url").textContent="growth.app / semester-3 / "+SL[cur][0];$("#nh").textContent=HINT[cur];$("#nt").value=S["note"+cur]||"";
+if(hash!==false)history.replaceState(null,"","#"+SL[cur][0]);if(!cur)term()}
+const setEdit=on=>{document.body.classList.toggle("edit",on);$("#eb").setAttribute("aria-pressed",on);document.querySelectorAll(".ed").forEach(e=>e.contentEditable=on)};
+document.addEventListener("input",e=>{const t=e.target,d=t.dataset;
+if(t.classList.contains("ed")){S[d.k]=t.textContent;save()}
+else if(d.ck){S[d.ck]=t.checked;save()}
+else if(d.rk){S[d.rk]=+t.value;save();radar()}
+else if(d.gp){S[d.gp]=+t.value;save();$("#gv").textContent=t.value+"%";$("#gb").style.width=t.value+"%"}
+else if(t.id=="nt"){S["note"+cur]=t.value;save()}
+else if(t.id=="fbin")prompt()});
+document.addEventListener("click",e=>{const t=e.target,b=t.closest("button");if(!b)return;
+if(b.dataset.i)go(+b.dataset.i);if(b.dataset.c){ci=+b.dataset.c;drawC()}if(b.dataset.g){gi=+b.dataset.g;drawG()}
+if(b.id=="fb"){S["f"+CN[ci]]=!S["f"+CN[ci]];save();drawC()}
+if(b.id=="cp"){navigator.clipboard.writeText($("#fbout").value).then(()=>{$("#cpm").textContent="Copied";setTimeout(()=>$("#cpm").textContent="",1800)},()=>{$("#fbout").select()})}});
+$("#pv").onclick=()=>go(cur-1);$("#nx").onclick=()=>go(cur+1);
+$("#eb").onclick=()=>setEdit(!E());$("#nb").onclick=()=>$("#notes").classList.toggle("on");
+$("#fs").onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+document.addEventListener("keydown",e=>{const x=e.target;if(x.isContentEditable||x.tagName=="TEXTAREA"||x.type=="range")return;
+const k=e.key;if(k=="ArrowRight"||k==" ")go(cur+1);else if(k=="ArrowLeft")go(cur-1);else if(k=="e")setEdit(!E());else if(k=="n")$("#notes").classList.toggle("on");else if(k=="f")$("#fs").click()});
+addEventListener("hashchange",()=>{const i=SL.findIndex(s=>s[0]==location.hash.slice(1));if(i>=0)go(i,false)});
+const t0=Date.now();setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);$("#timer").textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")},1000);
+fill(document);drawC();drawG();prompt();
+const h0=SL.findIndex(s=>s[0]==location.hash.slice(1));go(h0>=0?h0:0,false);
+</script>
+</body>
+</html>
